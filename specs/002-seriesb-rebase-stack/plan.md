@@ -1455,3 +1455,31 @@ sources outside the replayed trees.
     one-line Why, every behaviour change kept as one line with its pinning test, How to review cut
     to the start point, the rule and the test edits. Dropped rationale and file-level detail was
     not moved into commit messages (that would rewrite the series' branches).
+- **Jon, 2026-11-18: step 001 (`OO_RANDOM_SEED`) is dropped from the stack.** Jon closed #799: the
+  seed pins RANROT only, but JavaScript has its own generator and the tick rate is not fixed, so it
+  made no test deterministic. The two commits (`c9191115a` "Let OO_RANDOM_SEED pin the random seed",
+  `fab6aacf9` "Update comment") are gone from 002 and everything above it; every later commit that
+  carried the seed block now has `ranrot_srand(<clock>)` only. Each rewritten commit's tree equals
+  the old one with that block stripped from `src/Core/GameController.*`; nothing else differs. One
+  new commit at 029's tip drops `OO_RANDOM_SEED` from `HeadlessOptions::seed`'s comment.
+  - Old tips are local tags `archive/seriesb-seed/<branch>` (002–032, `cpplint`,
+    `feature-flag-dump-planet-info`). `seriesb/001-random-seed-env` itself is left as it was.
+  - Rewritten from the local tips, which were ahead of `origin` for 027–030 (the unpushed
+    OOJSConsole include fix `5ede1f579` and 029's `OpenGLCheck.h` fix), so 031 and 032 now
+    include that fix too. Jon force-pushes 002–032.
+  - The commit order is 028 → 031 → 032 → 029 → 030, but Git Town's parent records still say
+    028 → 029 → 030 → 031 → 032. They were left alone. Fix them before a `git town sync`, or sync
+    will replay 031/032 onto 030.
+  - `feature/feature-flag-dump-planet-info` was rebased onto the new 028 with jj (its `@origin`
+    bookmark is now tracked). Its commit lost one line, a commented-out `//ranrot_srand(12345l);`
+    inside the removed block; nothing else changed. `feature/cpplint` was rebased onto the new 028.
+  - Not rebased: `feature/dev-container`, `feature/ship-library-perf`,
+    `feature/double-wide-support` and `feature/visual-studio-build` are still on the pre-rewrite
+    stack from before 2026-11-12 and carry an older copy of the seed commit (`72c146781`).
+  - The component tier still sets `OO_RANDOM_SEED` (`tests/component/console.py`) and
+    `tests/component/README.md` still describes it. Tests were not edited: the variable is now
+    ignored, so they pass unchanged.
+  - Verified on macOS at the new 030 tip (`123cf5f1e`): `./mk.sh build dev` passes (no new
+    warnings), and so does `tests/run.sh component` (C++: 25 OK, 5 expected fail; Gherkin: 22 passed, 2 skipped).
+    The unit suites build only on Windows on this branch. `git grep -E 'OO_RANDOM_SEED|seedEnv' -- src`
+    finds nothing on any branch tip from 002 to 032.

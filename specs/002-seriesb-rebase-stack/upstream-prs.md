@@ -73,7 +73,7 @@ the stack is rebased again when #767 and #768 settle, and a force-push to the fo
 
 | Step | Branch | PR |
 |--:|---|---|
-| 1 | `seriesb/001-random-seed-env` | [#799](https://github.com/OoliteProject/oolite/pull/799) |
+| 1 | `seriesb/001-random-seed-env` | [#799](https://github.com/OoliteProject/oolite/pull/799), closed 2026-11-18; dropped from the stack |
 | 2 | `seriesb/002-safety-net` | [#800](https://github.com/OoliteProject/oolite/pull/800) |
 | 3 | `seriesb/003-objcpp-switch` | [#801](https://github.com/OoliteProject/oolite/pull/801) |
 | 4 | `seriesb/004-oofnd-core` | [#802](https://github.com/OoliteProject/oolite/pull/802) |
