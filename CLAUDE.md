@@ -68,18 +68,17 @@ All from `oolite-dev`, in an MSYS2 UCRT64 shell on Windows ([setup](tools/setup-
 ```bash
 ./mk.sh build dev                  # Clang; --native-file=gcc.ini for GCC
 tests/run.sh unit                  # meson: oofnd, core, headers
-tests/run.sh component [--cpp|--windowed] [-k name]   # C++, then Gherkin
+tests/run.sh component [-k name]   # headless C++ programs
 tests/run.sh smoke                 # launch and snapshot
-tests/run.sh all                   # unit, component, then smoke
+tests/run.sh all                   # unit, component, smoke, gui
 ```
 
 ## Exemplars
 
-| Kind               | Path                                                                 |
-| ------------------ | -------------------------------------------------------------------- |
-| Component scenario | `oolite-dev/tests/component/features/s1_police_kills_pirate.feature` |
-| C++ component test | `oolite-dev/tests/component-cpp/test_s1_police_kills_pirate.cpp`     |
-| Converted class    | `oolite-dev/src/Core/OOColor.*`                                      |
+| Kind            | Path                                                         |
+| --------------- | ------------------------------------------------------------ |
+| Component test  | `oolite-dev/tests/component/test_s1_police_kills_pirate.cpp` |
+| Converted class | `oolite-dev/src/Core/OOColor.*`                              |
 
 ## Repo conventions
 

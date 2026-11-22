@@ -1417,6 +1417,11 @@ Decisions already in plan.md (*Notes*) and research.md are not repeated. Added b
   (T053), so it is noticed when it starts passing.
 - **The weapon-removed runs are Accept commands, not standing tests** (T028–T030, T048): a
   `should_fail` test would also pass on a crash.
+- **The C++ tests are `tests/component`, the Python tier `tests/component-py`** (Jon,
+  2026-11-20, `41d906778`): the C++ tests replace the Python ones before upstream review, so they
+  take the plain name. In this spec, `tests/component-cpp/` means today's `tests/component/` and
+  `tests/component/` (features, steps) means `tests/component-py/`. The meson suite stays
+  `component`; `tests/run.sh component --cpp|--windowed` is unchanged.
 
 ### For Jon
 

@@ -41,7 +41,7 @@ Until then, each **PR** link is a draft pull request inside the fork, against th
 
 Each line opens your difftool on the step's whole tree against its parent's (`git difftool --dir-diff <parent> <branch>`).
 
-The parents follow the commit graph, 028 → 031 → 032 → 029 → 030, not the step numbers.
+The parents follow the step numbers, 028 → 029 → 030 → 031 → 032.
 
 ```sh
 git difftool --dir-diff seriesb/000a-upstream-767-quickjs-option seriesb/000b-upstream-768-quickjs-only
@@ -72,10 +72,10 @@ git difftool --dir-diff seriesb/024-post-conversion-fixes seriesb/025-libcurl-ht
 git difftool --dir-diff seriesb/025-libcurl-http seriesb/026-migration-completion
 git difftool --dir-diff seriesb/026-migration-completion seriesb/027-modern-cpp
 git difftool --dir-diff seriesb/027-modern-cpp seriesb/028-upstream-772-tests
-git difftool --dir-diff seriesb/028-upstream-772-tests seriesb/031-third-party
-git difftool --dir-diff seriesb/031-third-party seriesb/032-cleanup
-git difftool --dir-diff seriesb/032-cleanup seriesb/029-cpp-component-tests
+git difftool --dir-diff seriesb/028-upstream-772-tests seriesb/029-cpp-component-tests
 git difftool --dir-diff seriesb/029-cpp-component-tests seriesb/030-json5-data-files
+git difftool --dir-diff seriesb/030-json5-data-files seriesb/031-third-party
+git difftool --dir-diff seriesb/031-third-party seriesb/032-cleanup
 ```
 
 ### Notes

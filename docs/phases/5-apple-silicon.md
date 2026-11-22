@@ -51,9 +51,8 @@ and three macOS bugs.
    - Guard it with `__x86_64__ || _M_X64`, and use `sysctl` or `std::thread::hardware_concurrency()`
      elsewhere.
    - This overlaps P3 in [notes/plans/platform-layer.md](../../notes/plans/platform-layer.md).
-6. **Expansions on the Mac.** Run the Tier-1 OXP corpus (`tools/corpus.sh`) and the windowed
-   component scenarios (`tests/run.sh component --windowed`) on the Mac once, and record the
-   result here.
+6. **Expansions on the Mac.** Run the Tier-1 OXP corpus (`tools/corpus.sh`) on the Mac once,
+   and record the result here.
 
 Items 2, 3 and 5 are listed with their evidence in `notes/2026-11-07 Cross-Platform Correctness.md`.
 

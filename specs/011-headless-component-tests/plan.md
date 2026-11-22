@@ -252,6 +252,18 @@ Also recorded in research.md under the item named.
   (spec, *Bugs the census finds*, applied to keys too).
 - **`OOHeadlessOptions` is the type spec 003 calls `OOUniverseOptions`** plus the seed and step.
   003 gets a note at M9.
+- **The windowed Python half is removed** (Jon, 2026-11-21): `tests/component-py` is gone and
+  `tests/run.sh component` runs the C++ programs (`--cpp` is still accepted; any other argument
+  but `-k` is an error). What only it covered is the debug console's protocol in a running game
+  and real Windows key input; the GUI tier and the smoke run still drive a real window.
+- **The windowed half's three script regressions are ported to C++** (Jon, 2026-11-20), so the
+  Python half pins nothing the C++ half does not: `test_dictionary_arguments_reject_arrays` and
+  `test_exit_runs_js_leak_check` (component programs), and the paused-with-a-console priority case
+  (`test_GameController`'s `pauseAndResume`, Windows only, so proved by CI's
+  `unit-tests-windows`). The exit's teardown short of ending the process is
+  `GameController::shutDownForExit()`, which the headless program calls itself, since a headless
+  game records a quit and does not obey it. Not pinned headless: that `exitAppWithContext` calls
+  it.
 
 ## Risks
 

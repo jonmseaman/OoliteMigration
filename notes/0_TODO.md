@@ -1,5 +1,12 @@
 Reference: https://github.com/jonmseaman/oolite/branches/all
 
+Supported ideas:
+- Use Google test instead of customer assertions.
+- Use a namespace instead of OO prefix.
+- Encapsulate platform-specific code into classes.
+- Encapsulate global state into classes.
+- Use feature flags instead of compile-time macros.
+- Further replacements of oofnd to C++ std libraries.
 ## TODO 
 - [ ] Use Google test instead of custom assertions.
 - [ ] Encapsulate platform-specific code into classes.

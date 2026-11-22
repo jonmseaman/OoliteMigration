@@ -17,20 +17,19 @@ for the commands):
 | Suite | What it decides | Cost |
 |---|---|---|
 | `unit` | class behaviour (`oofnd`, `core`, headers); meson | seconds |
-| `component --cpp` | headless C++ tests in `tests/component-cpp` (meson suite `component`) | seconds each |
-| `component --windowed` | pytest-bdd scenarios against a real game over the debug console | minutes |
+| `component` | headless C++ tests in `tests/component` (meson suite `component`) | seconds each |
 | `smoke` | the game launches and renders | seconds |
 
-`tests/run.sh component` with no flag runs the C++ half, then the windowed half; `-k name`
-picks tests by name in both. A C++ test is one program, `tests/component-cpp/<name>.cpp`, built
+`tests/run.sh component` runs them (`--cpp` is accepted and means the same); `-k name` picks
+tests by name. A component test is one program, `tests/component/<name>.cpp`, built
 from the game's objects: copy `test_s1_police_kills_pirate.cpp` (a scenario) or
 `test_laser_fires.cpp` (one behaviour), use the calls in `oo_component.hpp` (`Game::scenario`,
 `spawn`, `simulateAtMost`, `press`, `OO_COMPONENT_CHECK_NO_ERRORS`), and add one entry to
-`component_programs` in `tests/component-cpp/meson.build` (`layouts` registers it once per
+`component_programs` in `tests/component/meson.build` (`layouts` registers it once per
 keyboard layout, `cases` once per case). Every program takes `--digest-out <file>`;
-`tests/component-cpp/repeat_100.sh <program>` checks a run repeats exactly. The census
+`tests/component/repeat_100.sh <program>` checks a run repeats exactly. The census
 (`component_census`, test `census`) tries every ship and equipment item in the core data; a
-definition that cannot pass is listed in `tests/component-cpp/census-expectations.tsv` with a
+definition that cannot pass is listed in `tests/component/census-expectations.tsv` with a
 one-sentence reason, and Jon adjudicates that list. Under sanitizers the suite runs on Fedora in
 CI (MSYS2's Clang has no sanitizer runtime).
 
