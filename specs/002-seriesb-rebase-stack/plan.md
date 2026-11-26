@@ -1505,9 +1505,23 @@ sources outside the replayed trees.
     an ordinary `git town sync`; `prototype/gui-mvc-demo` is a prototype. `master` (the fork's, at
     `21978c37b`) is not moved: Jon updates it. The manifest's parents are left as they were (it
     already lacked the 2026-11-19 sync); `parents --retire` applies once #768 merges.
-  - Not pushed: agents sync with `--no-push`. A `git town sync --stack --detached --no-push
-    --dry-run` afterwards finds nothing to merge on the stack.
-  - Verified on macOS at 032 (`e6fd98fdf`): `./mk.sh build dev` passes with no new warnings, and
-    `tests/run.sh component` passes (C++: 27 OK, 5 expected fail). Per-step builds were not rerun:
-    002–025 are unchanged apart from #827's scripts, and 026–031's only changes are the same 12
-    script and workflow files. CI checks the workflows once the branches are pushed.
+  - A `git town sync --stack --detached --no-push --dry-run` afterwards finds nothing to merge on
+    the stack. 002–032 were pushed to `origin` as fast-forwards on Jon's go-ahead; origin's
+    000a/000b were left as they were.
+  - Verified old tip (`refs/seriesb-presync3/*`) against new tip, step by step:
+    - macOS, 002, 003 and 016–032 (004–015 never build on macOS): `./mk.sh build dev`, the
+      unique `warning:` count, and `tests/run.sh unit`, `component` and `smoke` (`./mk.sh test
+      dev` before 020) give the same result at every step. The exceptions are the old tips of 025
+      and 027, where component fails on the randomized s6 scenario ("no ship with role 'police'
+      survived"), which passes at the old 024, 026 and 028 tips: flaky, not the sync.
+      Failures common to both tips: 016–017 configure (no `icu-uc` locally), smoke at 002–023
+      ("failed to connect" / "exited with -6"), the JS leak-check component test at 020–023.
+    - The version must be pinned (`VER_FULL=1.93.1`). `gitversion` (LibGit2Sharp) has rejected
+      `extensions.relativeworktrees` in `oolite-dev` since the `.agent-tmp/jj-gitattr` worktree
+      was added with a relative gitdir (2026-11-18). Without the pin, local builds get the
+      version "..0.27", the OXP check rejects the test console, and smoke fails.
+    - CI (`build-all.yaml` push runs on the fork, all 31 steps): no job is worse than at the old
+      tip. 020, 024 and 027 improved (failure → success). build-ubuntu at 013, 016, 017, 023 and
+      030 first failed on a `security.ubuntu.com` 404 (`libtiff6`), and passed on rerun. The
+      failures common to both tips are build-macos at 004–017 and 009's Linux
+      `NSAutoreleasePool` error, which is identical at both tips.
