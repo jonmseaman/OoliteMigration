@@ -5,7 +5,7 @@ The fork's first migration commit is dated 2026-09-05. This list covers every PR
 whether the seriesb stack keeps its behaviour. Sources: `gh pr list -R OoliteProject/oolite`, and
 `git log --first-parent upstream/master` up to `4bb1f53de` (fetched 2026-11-10).
 
-The stack's base is `4bb1f53de` (#792) since Sync 2 (2026-11-11), when 000a/000b were reset to #767 `079fce06c` and #768 `cacb3c6a0`. Every PR up to #792 is therefore already in the code the
+Since Sync 3 (2026-11-26) the stack's base is #768 `43e8ca45c`, rebased onto upstream `master` `433dcff73` (#767, squash-merged 2026-11-25); `seriesb/000a` is deleted and `000b`'s parent is `master`. Every PR up to #767 is therefore already in the code the
 stack starts from; the question for those is whether the conversion steps keep their behaviour.
 Steps use the numbers after T076's renumbering (old 019–025 are now 018–024). "Where" names the
 step that converts or carries the PR's code and the test that pins it, where one exists. Step
@@ -49,13 +49,14 @@ Each PR has a review document in [`series/upstream-review/`](series/upstream-rev
 | #788 | 2026-11-05 | mcarans | Release only deployment builds; include the documentation zip in releases | base | CI; release trigger narrowed by the fork's 977698a93 | [ ] [doc](series/upstream-review/pr-788.md) |
 | #789 | 2026-11-05 | phkb | Add missing info to various Oolite RS pages | base (stack's base commit) | documentation only | [ ] [doc](series/upstream-review/pr-789.md) |
 | #792 | 2026-11-08 | hobleyd | Build the documentation with typst only, and make it optional | base (since Sync 2) | merged into every step by hand on 2026-11-11; `post_build.sh` reads `build_docs` as `${13}`, and as `${12}` from 026, where the GNUstep argument goes | [ ] [doc](series/upstream-review/pr-792.md) |
+| #827 | 2026-11-19 | mcarans | Use curl wrapper to add GitHub token when in CI | base (since Sync 3) | CI and install scripts; merged into 026 and 029 by hand, and 026's own unit-tests-windows job dropped its `~/.curlrc` token lines the same way | |
+| #767 | 2026-11-25 | hobleyd | Replace SpiderMonkey 1.8.5 with QuickJS-ng behind `-Djs_engine=quickjs` | base (since Sync 3; was `seriesb/000a`) | carried through every step | [doc](series/upstream-review/pr-767.md) |
 
-## Open (as of 2026-11-10)
+## Open (as of 2026-11-10; #767 merged 2026-11-25)
 
 | PR | Opened | Author | Title | Relation to the stack | Review |
 |--:|---|---|---|---|---|
-| #767 | 2026-10-21 | hobleyd | Replace SpiderMonkey 1.8.5 with QuickJS-ng behind `-Djs_engine=quickjs` | the stack's first base branch, `seriesb/000a` | [doc](series/upstream-review/pr-767.md) |
-| #768 | 2026-10-21 | hobleyd | Make QuickJS-ng the only JavaScript engine; remove SpiderMonkey | `seriesb/000b` at `cacb3c6a0` (10 Nov); its binding, with the 9 Nov fixes, is carried through every step | [doc](series/upstream-review/pr-768.md) |
+| #768 | 2026-10-21 | hobleyd | Make QuickJS-ng the only JavaScript engine; remove SpiderMonkey | `seriesb/000b` at `43e8ca45c` (on upstream `master` since 25 Nov), parent of step 2; its binding, with the 9 Nov fixes, is carried through every step | [doc](series/upstream-review/pr-768.md) |
 | #771 | 2026-10-21 | hobleyd | SDL_GPU renderer, opt-in with `-Drenderer=sdl_gpu` | not in the stack | [doc](series/upstream-review/pr-771.md) |
 | #772 | 2026-10-22 | hobleyd | Test more of the game: in-game JavaScript tests, a longer smoke test and a wider parity probe | not in the stack | [doc](series/upstream-review/pr-772.md) |
 | #794 | 2026-11-06 | hobleyd | Add a key bindings screen on '9' | not in the stack | [doc](series/upstream-review/pr-794.md) |

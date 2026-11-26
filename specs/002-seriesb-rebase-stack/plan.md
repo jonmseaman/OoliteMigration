@@ -1483,3 +1483,31 @@ sources outside the replayed trees.
     warnings), and so does `tests/run.sh component` (C++: 25 OK, 5 expected fail; Gherkin: 22 passed, 2 skipped).
     The unit suites build only on Windows on this branch. `git grep -E 'OO_RANDOM_SEED|seedEnv' -- src`
     finds nothing on any branch tip from 002 to 032.
+- **Sync 3 (2026-11-26): #767 merged; #768 rebased onto upstream `master` `433dcff73`.** Upstream
+  squash-merged #767 on 2026-11-25 and force-pushed #768 as five commits on top, head `43e8ca45c`
+  (was `f643b2d56`; 000a was `b0b622d03`). #768's sources did not change; the only new content is
+  upstream #827 (curl wrapper for the CI token, 12 CI and install-script files).
+  - `seriesb/000a-upstream-767-quickjs-option` deleted with `git town delete` (local only; it was
+    run in a scratch worktree, since it needs the branch checked out); `000b`'s Git Town parent is
+    now `master`. The `hobleyd` remote still maps `quickjs-poc`; harmless, left as it was.
+  - Merged by hand as `docs/series-sync.md` "When upstream rebases" says: each step and each
+    feature branch on the stack got a Git Town-style merge of its new parent, with the parent's
+    pre-sync tip as merge base (`git merge-tree --merge-base`). Pre-sync tips are
+    `refs/seriesb-presync3/*` in `oolite-dev`. 002–025's tree changed by exactly #827's diff (same
+    patch-id), so their sources are byte-identical to what was verified before.
+  - Two conflicts, both `.github/workflows/build-all.yaml`: 026 (its ccache and package-cache
+    lines against #827's step renames and dropped `~/.curlrc` lines: kept 026's caches, took
+    #827's names; 026's own unit-tests-windows job also loses its `~/.curlrc` token lines, since
+    the wrapper would send the header twice) and 029 (`install_gitversion.sh` from #827 with 029's
+    `OO_FLATPAK_RUN_COMPONENT=1`).
+  - Not synced: `feature/contract-tests` was never synced with `feature/google-test`, so it and its
+    children (`feature/hangar-view`, `fix/hdr-bloom-overflow`, `fix/js-vector-index`) are left for
+    an ordinary `git town sync`; `prototype/gui-mvc-demo` is a prototype. `master` (the fork's, at
+    `21978c37b`) is not moved: Jon updates it. The manifest's parents are left as they were (it
+    already lacked the 2026-11-19 sync); `parents --retire` applies once #768 merges.
+  - Not pushed: agents sync with `--no-push`. A `git town sync --stack --detached --no-push
+    --dry-run` afterwards finds nothing to merge on the stack.
+  - Verified on macOS at 032 (`e6fd98fdf`): `./mk.sh build dev` passes with no new warnings, and
+    `tests/run.sh component` passes (C++: 27 OK, 5 expected fail). Per-step builds were not rerun:
+    002–025 are unchanged apart from #827's scripts, and 026–031's only changes are the same 12
+    script and workflow files. CI checks the workflows once the branches are pushed.

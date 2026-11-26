@@ -4,13 +4,13 @@ The `seriesb/*` branches in `oolite-dev` are the migration's PR series rebuilt o
 QuickJS-ng PRs (`specs/002-seriesb-rebase-stack`):
 
 ```text
-develop
-└ seriesb/000a-upstream-767-quickjs-option   = upstream #767 (observed: follows the PR, never edited)
-  └ seriesb/000b-upstream-768-quickjs-only   = upstream #768 (observed)
-    └ seriesb/001-random-seed-env … seriesb/024-post-conversion-fixes   (feature: a bare `git town sync` pushes them)
+master (perennial)
+└ seriesb/000b-upstream-768-quickjs-only   = upstream #768 (observed: follows the PR, never edited)
+  └ seriesb/002-safety-net … seriesb/032-cleanup   (feature: a bare `git town sync` pushes them)
 ```
 
-When #767 or #768 gains commits, the change reaches the stack through Git Town. Conflicts are
+Upstream merged #767 on 2026-11-25 and #768 now sits on upstream `master`, so `seriesb/000a` is
+gone. When #768 gains commits, the change reaches the stack through Git Town. Conflicts are
 resolved by hand and recorded. Nothing is rebuilt from scratch.
 
 ## Commands
@@ -52,7 +52,7 @@ that step:
 
 `git town undo` puts every branch back as it was before the sync.
 
-## When upstream rebases #767 or #768
+## When upstream rebases #768
 
 A force-pushed (rebased) PR leaves the merge base of each step and its parent at the old upstream
 fork point, so `git merge` sees the whole PR as changed on both sides. It conflicts where nothing
@@ -82,7 +82,7 @@ them. `verify.py` keeps `.venv/` when it cleans its worktrees.
   The sync record lists them, and the final-tree rule accepts them.
 - `build` no longer resets a synced step unless given `--reset`, which throws the merges away.
 
-## When upstream merges #767 and #768
+## When upstream merges #768
 
 `$S parents --retire` fetches upstream `master`. If both PR heads are in it, it:
 
