@@ -52,6 +52,15 @@ that step:
 
 `git town undo` puts every branch back as it was before the sync.
 
+## When upstream `master` moves ahead of #768
+
+Upstream PRs merged after #768's base reach the stack before #768 is rebased onto them: merge
+`upstream/master` into step 002 by hand, porting each change to where #768 has the file (it moved
+the engine from `src/Core/Scripting/QuickJS/` to `src/Core/Scripting/`). Then merge each step's
+parent into it down the stack, as the sync does, and resolve conflicts in the step's idiom. The
+stack's upstream PRs then show only #768 and the steps. When #768 is later rebased onto that
+`master`, follow the next section; the master changes are on both sides, so they merge cleanly.
+
 ## When upstream rebases #768
 
 A force-pushed (rebased) PR leaves the merge base of each step and its parent at the old upstream

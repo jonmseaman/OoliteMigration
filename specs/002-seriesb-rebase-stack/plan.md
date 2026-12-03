@@ -1525,3 +1525,39 @@ sources outside the replayed trees.
       030 first failed on a `security.ubuntu.com` 404 (`libtiff6`), and passed on rerun. The
       failures common to both tips are build-macos at 004–017 and 009's Linux
       `NSAutoreleasePool` error, which is identical at both tips.
+- **Sync 4 (2026-12-02): upstream `master` `aa84cd937` merged into 002; #768 not rebased.** Upstream
+  merged #798 (`sReallyRandomInited` only with assertions), #832 (contributors list) and #834
+  (QuickJS-ng 0.18.0: the interrupt handler takes a `JSContext*`; flatpak on the v0.18.0 tag).
+  #768 is still `43e8ca45c`, so 000b (observed) was left as it was and `upstream/master` was
+  merged into 002 instead, then each parent down the stack, as `docs/series-sync.md` "When upstream
+  `master` moves ahead of #768" now says. Pre-sync tips are `refs/seriesb-presync4/*` (32 refs).
+  - 002 (`c8d93d092`): #834's handler change ported to #768's layout. `OOJSInterruptHandlerArg`
+    (`JSContext` from 0.18, else `JSRuntime`, keyed on `QJS_VERSION_*`) sits in
+    `src/Core/Scripting/OOJavaScriptEngine.h`; `src/Core/Scripting/QuickJS/OOJavaScriptEngine.*`,
+    which #768 removed, stay removed.
+  - Conflicts, each resolved in the step's own idiom: 009 (the poc's commented-out parameter
+    names), 010 (header split: the typedef follows `#include "OOJSEngineCore.h"` so the version
+    macros are defined), 017 (already had #798's guard; upstream's comment taken), 021 (wrap file),
+    023 (Google-style engine and poc `.cpp`, clang-format 22 on the four files), 031
+    (`third_party/` paths), 032 (`using` instead of `typedef`, `[[likely]]` kept). The others
+    merged clean.
+  - QuickJS-ng 0.18.0 has no wrapdb release (latest 0.17.0-1). From 021 the wrap fetches the
+    v0.18.0 release tarball (sha256 `28bcd89a…f9f1dd`, unpacks to `quickjs-0.18.0/`) and drops
+    `source_fallback_url` and `wrapdb_version`; flatpak uses the same tarball (`type: file`,
+    `third_party/packagecache` from 031). 002–020 keep the git tag (`d7215b0ad`). Every patch in
+    `subprojects/packagefiles` applies to 0.18.0; only `quickjs-ng-o2.patch`'s context line
+    (`version: '0.18.0'`) changed. `src/meson/meson.build` reads `quickjs.h` from the 0.18.0
+    directory. Remaining `0.17` text: the `>=0.17.0` dependency constraints and upstream's
+    `src/Core/Scripting/README.md`, left as they are.
+  - Not synced: the feature branches (`feature/cpplint`, `feature/google-test` and the rest) are
+    left for an ordinary `git town sync`. `master` (the fork's, `21978c37b`) and the manifest are
+    not moved. Nothing pushed: Jon pushes 002–032.
+  - Verified old tip against new tip as in Sync 3 (macOS, 002, 003 and 016–032, `VER_FULL=1.93.1`):
+    build, unique warning count, unit, component and smoke are the same at every step except
+    component at 025 and 028, which failed only on the new tip, on the randomized s6 scenario ("no
+    ship with role 'police' survived"). Rerun alone at the new 028 tip it passed 3 of 3; the known flake, not the sync. Failures common to both tips are
+    as in Sync 3: 016–017 configure (no `icu-uc` locally), smoke at 003 and 018–023, component at
+    020–023. At 032 the JS suite (`tests/run_js_tests.py`) passes 69/69, including the time
+    limiter test that goes through the new handler. The poc harness (`-Dquickjs_poc=true`) fails
+    at 032 on `SDL3/SDL_opengl.h`; not compared with the old tip. 004–015 do not build on macOS:
+    CI after Jon pushes is their check.
