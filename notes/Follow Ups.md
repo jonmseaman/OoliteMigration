@@ -1,3 +1,21 @@
+## Many in the beginner mod pack should just be part of the base game.
+There is a starter mission that is good for the base game.
+Better sounds, better voice actor person.
+The UI is also much nicer.
+
+Also, (not in the beginner mod pack), but the system map should be part of the base game.
+
+## Show position in queue
+When docking, this is a pain.
+
+## Adopt the advanced hud of elite dangerous.
+It is very modular and you can add so much more information to it.
+
+## Ship Fitting
+- Make it clear what equipment could go where. Is there a limit?
+## FPS Limiter
+My laptop is getting hot playing this game. It would be nice if there was an FPS limiter.
+
 ## Google Test or other test library instead of custom
 
 There are some custome assertions.

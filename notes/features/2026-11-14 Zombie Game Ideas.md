@@ -24,3 +24,8 @@
 | Derelict Boarding | Needs a new game mode, so it's the hardest |
 
 The strongest core is Necrotic Ships plus the Plague Run: together they change combat and trade without needing a new game mode.
+
+
+---
+
+Has potential to be expanded with unvanquished-style station gameplay.
